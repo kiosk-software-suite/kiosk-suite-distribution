@@ -14,27 +14,27 @@ Data: 17 dicembre 2026. Riferimento: Browser 1.7.4. Questo documento elenca le p
 
 ## Parametri alla radice
 
-| Proprietà | Tipo e default ordinario | Valori attesi ed effetto |
-| --- | --- | --- |
-| `schemaVersion` | stringa, `"2.0.0"` | Versione dello schema di configurazione, distinta dalla versione 1.7.4 del prodotto. Usare `"2.0.0"`. |
-| `configVersion` | intero o null, `null` | Versione ordinale per configurazione remota. Nell'esempio locale lasciare null; non usarla come numero di versione del Browser. |
-| `publishedAt` | stringa o null, `null` | Metadato di pubblicazione, normalmente ISO 8601 UTC. Non è una data di scadenza. Lasciare null per configurazioni solo locali. |
-| `publishedBy` | stringa o null, `null` | Metadato di pubblicazione. Non è un account o una credenziale di login. Lasciare null per configurazioni solo locali. |
-| `startUrl` | stringa, `"about:blank"` | URI assoluto http, https, about o app. Per un sito usare HTTPS esplicito. Un indirizzo senza protocollo può essere corretto in http: non affidarsi a questo comportamento. |
-| `helpUrl` | stringa o null, `null` | Pagina della guida per il comando Help; usare URL HTTPS autorizzato. Assente/vuota: guida non configurata. |
-| `allowedDomains` | lista di stringhe, `[]` nel parser | Host ammessi, con supporto ai pattern. Lista vuota: nessuna restrizione da questa lista. Includere anche i redirect necessari a SSO. |
-| `blockedDomains` | lista di stringhe, `[]` nel parser | Host negati; il blocco prevale sull'ammissione. Usare host/pattern e non URL completi. |
-| `enableDevTools` | booleano, `false` | Abilita strumenti sviluppatore. Lasciare false per l'utilizzo ordinario. |
-| `allowDownloads` | booleano, `false` | Consente download dal contenuto web. Lasciare false salvo esigenza concordata. |
-| `clearCacheOnStart` | booleano, `true` | Richiede pulizia dei dati di navigazione all'avvio. Può richiedere nuova autenticazione; non disabilitarlo solo per mascherare un problema SSO. |
-| `retryAttempts` | intero, `3` | Tentativi di navigazione: atteso >= 0. I negativi diventano 0; non risulta un limite superiore nel validatore. |
-| `retryDelay` | intero in ms, `5000` | Atteso 1000-60000. Sotto 1000 torna a 5000; sopra 60000 diventa 60000. |
-| `timeout` | intero in ms, `30000` | Timeout di caricamento, atteso 1000-300000. Sotto 1000 torna a 30000; sopra 300000 viene limitato a 300000. |
-| `maxMemoryMB` | intero in MB, `1024` | Atteso 0-4096; 0 indica nessun limite. Negativi diventano 0, sopra 4096 viene limitato. Non è la RAM da installare né un watchdog esterno. |
-| `enableLogging` | booleano, `true` | Abilita logging applicativo su file. Non garantisce l'assenza di ogni messaggio di bootstrap quando false. |
-| `logLevel` | stringa, `"Info"` | `Debug`, `Info`, `Warn`, `Error`, `Fatal`, con normalizzazione delle maiuscole. `Warning` non è il valore accettato: usare `Warn`. Valore invalido: Info. |
-| `exitKey` | stringa, `"Ctrl+Shift+Alt+X"` | Combinazione di uscita. Formato verificato: modificatori `Ctrl`, `Shift`, `Alt`, separati da +, poi tasto alfanumerico. La regex non prova che qualunque nome di tasto funzioni: collaudare la combinazione scelta. |
-| `enableSplashScreen` | booleano, `true` | Abilita schermata iniziale. La durata non è configurabile tramite `splashScreenTimeout`, rimosso. |
+| Proprietà            | Tipo e default ordinario           | Valori attesi ed effetto                                                                                                                                                                                            |
+| -------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemaVersion`      | stringa, `"2.0.0"`                 | Versione dello schema di configurazione, distinta dalla versione 1.7.4 del prodotto. Usare `"2.0.0"`.                                                                                                               |
+| `configVersion`      | intero o null, `null`              | Versione ordinale per configurazione remota. Nell'esempio locale lasciare null; non usarla come numero di versione del Browser.                                                                                     |
+| `publishedAt`        | stringa o null, `null`             | Metadato di pubblicazione, normalmente ISO 8601 UTC. Non è una data di scadenza. Lasciare null per configurazioni solo locali.                                                                                      |
+| `publishedBy`        | stringa o null, `null`             | Metadato di pubblicazione. Non è un account o una credenziale di login. Lasciare null per configurazioni solo locali.                                                                                               |
+| `startUrl`           | stringa, `"about:blank"`           | URI assoluto http, https, about o app. Per un sito usare HTTPS esplicito. Un indirizzo senza protocollo può essere corretto in http: non affidarsi a questo comportamento.                                          |
+| `helpUrl`            | stringa o null, `null`             | Pagina della guida per il comando Help; usare URL HTTPS autorizzato. Assente/vuota: guida non configurata.                                                                                                          |
+| `allowedDomains`     | lista di stringhe, `[]` nel parser | Host ammessi, con supporto ai pattern. Lista vuota: nessuna restrizione da questa lista. Includere anche i redirect necessari a SSO.                                                                                |
+| `blockedDomains`     | lista di stringhe, `[]` nel parser | Host negati; il blocco prevale sull'ammissione. Usare host/pattern e non URL completi.                                                                                                                              |
+| `enableDevTools`     | booleano, `false`                  | Abilita strumenti sviluppatore. Lasciare false per l'utilizzo ordinario.                                                                                                                                            |
+| `allowDownloads`     | booleano, `false`                  | Consente download dal contenuto web. Lasciare false salvo esigenza concordata.                                                                                                                                      |
+| `clearCacheOnStart`  | booleano, `true`                   | Richiede pulizia dei dati di navigazione all'avvio. Può richiedere nuova autenticazione; non disabilitarlo solo per mascherare un problema SSO.                                                                     |
+| `retryAttempts`      | intero, `3`                        | Tentativi di navigazione: atteso >= 0. I negativi diventano 0; non risulta un limite superiore nel validatore.                                                                                                      |
+| `retryDelay`         | intero in ms, `5000`               | Atteso 1000-60000. Sotto 1000 torna a 5000; sopra 60000 diventa 60000.                                                                                                                                              |
+| `timeout`            | intero in ms, `30000`              | Timeout di caricamento, atteso 1000-300000. Sotto 1000 torna a 30000; sopra 300000 viene limitato a 300000.                                                                                                         |
+| `maxMemoryMB`        | intero in MB, `1024`               | Atteso 0-4096; 0 indica nessun limite. Negativi diventano 0, sopra 4096 viene limitato. Non è la RAM da installare né un watchdog esterno.                                                                          |
+| `enableLogging`      | booleano, `true`                   | Abilita logging applicativo su file. Non garantisce l'assenza di ogni messaggio di bootstrap quando false.                                                                                                          |
+| `logLevel`           | stringa, `"Info"`                  | `Debug`, `Info`, `Warn`, `Error`, `Fatal`, con normalizzazione delle maiuscole. `Warning` non è il valore accettato: usare `Warn`. Valore invalido: Info.                                                           |
+| `exitKey`            | stringa, `"Ctrl+Shift+Alt+X"`      | Combinazione di uscita. Formato verificato: modificatori `Ctrl`, `Shift`, `Alt`, separati da +, poi tasto alfanumerico. La regex non prova che qualunque nome di tasto funzioni: collaudare la combinazione scelta. |
+| `enableSplashScreen` | booleano, `true`                   | Abilita schermata iniziale.                                                                                                                                                                                         |
 
 Gli oggetti radice previsti sono `autoRefresh`, `authTimeout`, `proxySettings`, `logging`, `cyclicRotation`, `iconSettings`, `sideBar`, `navigationOverlay`, `webView`, `mqtt` e `autoUpdate`. Le rispettive proprietà sono elencate qui sotto.
 
@@ -214,7 +214,5 @@ Se assente o null il servizio non è configurato; con oggetto e `enabled=false` 
 Questa sezione non configura Windows Update o gli aggiornamenti di WebView2. L'abilitazione del vecchio percorso applicativo, che richiede altri componenti di deploy, è fuori dal pacchetto e non va usata come prova stand-alone.
 
 ## Parametri non presenti e limiti
-
-Non sono parametri JSON del Browser: nome PC di destinazione, cartella di installazione, autologon, task recovery, sentinel, servizio supervisor, password Windows, account SSO, durata della splash e `AllowSingleSignOnUsingOSPrimaryAccount`. Quest'ultimo è impostato dal codice, non da una proprietà inventata `ssoEnabled`. Le cartelle di profilo WebView2 non si cambiano con un campo arbitrario nel JSON.
 
 Le impostazioni di rete/proxy Windows e i requisiti di autenticazione del sito restano esterni. Usare le modifiche previste in [DEPLOY_MANUALE_IT.md](DEPLOY_MANUALE_IT.md), verificare la configurazione effettiva e non usare l'avvio con fallback come prova di configurazione corretta.
