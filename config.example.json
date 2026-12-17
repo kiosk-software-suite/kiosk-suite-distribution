@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "2.0.0",
+  "configVersion": null,
+  "publishedAt": null,
+  "publishedBy": null,
+  "startUrl": "about:blank",
+  "helpUrl": null,
+  "allowedDomains": [],
+  "blockedDomains": [],
+  "enableDevTools": false,
+  "allowDownloads": false,
+  "clearCacheOnStart": true,
+  "retryAttempts": 3,
+  "retryDelay": 5000,
+  "timeout": 30000,
+  "maxMemoryMB": 1024,
+  "enableLogging": true,
+  "logLevel": "Info",
+  "exitKey": "Ctrl+Shift+Alt+X",
+  "enableSplashScreen": true,
+  "autoRefresh": {
+    "enabled": false,
+    "intervalMinutes": 5,
+    "onlyWhenIdle": true,
+    "idleMinutes": 5
+  },
+  "authTimeout": {
+    "enabled": false,
+    "stallSeconds": 60,
+    "action": "errorPage",
+    "fallbackUrl": null
+  },
+  "proxySettings": {
+    "useSystemProxy": true,
+    "proxyServer": "",
+    "proxyPort": 8080,
+    "bypassList": []
+  },
+  "logging": {
+    "maxLogFileSizeMB": 10,
+    "maxLogFiles": 5,
+    "logPath": "logs",
+    "enableDiagnosticLogging": false
+  },
+  "cyclicRotation": {
+    "enabled": false,
+    "cyclicUrls": [],
+    "cyclicIntervalSeconds": 10
+  },
+  "iconSettings": {
+    "basePath": "Resources/Icons",
+    "fallbackIcon": "default.png"
+  },
+  "navigationOverlay": {
+    "enabled": true,
+    "buttons": [
+      {
+        "icon": "System/mdi-home.png",
+        "tooltip": "Home",
+        "action": "app://home",
+        "autoRefresh": null,
+        "virtualKeyboard": null
+      },
+      {
+        "icon": "System/mdi-information.png",
+        "tooltip": "Informazioni",
+        "action": "app://info",
+        "autoRefresh": null,
+        "virtualKeyboard": null
+      }
+    ]
+  },
+  "webView": {
+    "injectorAuthDomainBlacklist": [],
+    "injectorUseWhitelist": false,
+    "injectorWhitelistAllowedHosts": [],
+    "touch": {
+      "allowScroll": true,
+      "allowPinchZoom": false,
+      "allowSwipeNavigation": false,
+      "suppressLongPressTooltip": true,
+      "allowTextSelection": false,
+      "allowContextMenu": false
+    },
+    "virtualKeyboard": {
+      "enabled": false,
+      "keyboardType": "osk",
+      "bubbleSize": 56,
+      "bubbleMarginRight": 16,
+      "bubbleMarginBottom": 16,
+      "keyboardTopMargin": 8
+    }
+  },
+  "mqtt": {
+    "enabled": false
+  },
+  "autoUpdate": {
+    "enabled": false,
+    "shareRoot": "\\\\standalone.invalid\\disabled",
+    "checkIntervalMinutes": 60,
+    "countdown": 10,
+    "snoozeMinutes": 30,
+    "maxSnooze": 3
+  }
+}
