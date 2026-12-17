@@ -1,0 +1,2 @@
+# Task-scoped temporary files; clean them at task completion.
+/temp/
